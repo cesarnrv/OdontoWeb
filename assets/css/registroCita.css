@@ -1,0 +1,115 @@
+/* Added styles for appointment form and calendar */
+
+.form-registro-cita {
+  padding: 15px;
+  background-color: #f9f9f9;
+  border-radius: 5px;
+}
+
+.form-grupo-cita {
+  margin-bottom: 15px;
+}
+
+.form-grupo-cita label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.form-grupo-cita input,
+.form-grupo-cita select,
+.form-grupo-cita textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.form-grupo-cita textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
+.select2-container--default .select2-selection--single {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  height: 38px;
+}
+
+.select2-container--default
+  .select2-selection--single
+  .select2-selection__rendered {
+  padding-top: 5px;
+}
+
+.detalles-cita {
+  padding: 10px;
+  background-color: #f0f8ff;
+  border-radius: 4px;
+}
+
+.detalles-cita p {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+/* Asegurar que los dropdowns de Select2 estén por encima del modal */
+.select2-dropdown {
+  z-index: 10000 !important;
+}
+
+.select2-results {
+  z-index: 10000 !important;
+}
+
+/* Estilos del calendario tui-calendar */
+#calendar {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.tui-calendar-wrapper {
+  border: 1px solid #d5d5d5;
+  border-radius: 4px;
+  background-color: #fff;
+}
+
+.tui-calendar-template-month-dayname {
+  background-color: #f0f0f0;
+  font-weight: 600;
+}
+
+.tui-calendar-template-month-date {
+  background-color: #fafafa;
+}
+
+.tui-calendar-template-month-date:hover {
+  background-color: #f0f0f0;
+  cursor: pointer;
+}
+
+/* Código de colores para estados de citas */
+.tui-calendar-event.estado-agendado {
+  background-color: #0066cc;
+}
+
+.tui-calendar-event.estado-no-presento {
+  background-color: #808080;
+}
+
+.tui-calendar-event.estado-en-atencion {
+  background-color: #ffcc00;
+  color: #000;
+}
+
+.tui-calendar-event.estado-atendido {
+  background-color: #00cc00;
+}
+
+.tui-calendar-event.estado-cancelado-paciente {
+  background-color: #cc0000;
+}
+
+.tui-calendar-event.estado-cancelado-doctor {
+  background-color: #ff00ff;
+}

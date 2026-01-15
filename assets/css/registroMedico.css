@@ -1,0 +1,328 @@
+/* Estilos para formulario de registro/edición de médicos - Versión con bloques responsivos */
+
+.registro-medico-form {
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 0;
+}
+
+/* Estilos para bloques con grid de dos columnas en desktop */
+.form-block {
+  margin-bottom: 1.5rem;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease;
+}
+
+.form-block:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.block-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.3rem;
+  margin: 0;
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white; 
+  border-radius: 6px 6px 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-bottom: 2px solid #0056b3;
+}
+
+.block-title i {
+  font-size: 0.9rem;
+}
+
+.block-content {
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+/* Cada form-group ocupa todo el ancho en su celda de grid */
+.block-content .form-group {
+  margin-bottom: 0;
+}
+
+.block-content .form-group:last-child {
+  margin-bottom: 0;
+}
+
+/* Mejorar estilos de textarea para dos columnas */
+.block-content textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+/* Asegurar que form-group span correctamente en grid */
+.block-content .form-group {
+  width: 100%;
+}
+
+/* Los textareas ocupan ambas columnas */
+.form-group[style*="grid-column: 1 / -1"] {
+  grid-column: 1 / -1 !important;
+}
+
+/* Permitir que ciertos bloques usen una columna (fotos, horarios, tratamientos) */
+.form-block.full-width .block-content {
+  grid-template-columns: 1fr;
+}
+
+/* Grid para tratamientos */
+.tratamientos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  grid-column: 1 / -1;
+}
+
+.form-check {
+  padding: 0.75rem;
+  border: 1px solid #e9ecef;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.form-check:hover {
+  background-color: #f8f9fa;
+  border-color: #007bff;
+}
+
+.form-check-input {
+  margin-right: 0.5rem;
+  cursor: pointer;
+}
+
+.form-check-label {
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+/* Estilos de imagen prevista */
+.image-preview-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  grid-column: 1 / -1;
+}
+
+.preview-item {
+  position: relative;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 10px;
+  max-width: 200px;
+  text-align: center;
+  background: #f9f9f9;
+}
+
+.preview-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  max-height: 200px;
+  object-fit: cover;
+}
+
+.preview-info {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 5px;
+  word-break: break-word;
+}
+
+.remove-image {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: rgba(255, 0, 0, 0.8);
+  color: white;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s ease;
+}
+
+.remove-image:hover {
+  background: rgba(255, 0, 0, 1);
+}
+
+.input-group button {
+  margin-left: 5px;
+}
+
+table tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+table {
+  width: 100%;
+  grid-column: 1 / -1;
+}
+
+/* Dramatically increase jquery-confirm modal width to 90% on desktop with proper centering */
+.jconfirm {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.jconfirm-box {
+  width: 90% !important;
+  max-width: 1400px !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  position: fixed !important;
+}
+
+/* Expand jconfirm-content padding and remove max-width constraints */
+.jconfirm-content {
+  padding: 2rem !important;
+  width: 100% !important;
+}
+
+.jconfirm-content-pane {
+  padding: 0 !important;
+}
+
+/* En tablets, 85% */
+@media (max-width: 1024px) {
+  .jconfirm-box {
+    width: 85% !important;
+    max-width: 1100px !important;
+  }
+
+  .block-content {
+    gap: 1.2rem;
+    padding: 1.2rem;
+  }
+
+  .jconfirm-content {
+    padding: 1.5rem !important;
+  }
+}
+
+/* Update tablet small to 92% and ensure two columns */
+@media (max-width: 768px) {
+  .jconfirm-box {
+    width: 92% !important;
+    max-width: 92vw !important;
+  }
+
+  /* Una columna en tablets */
+  .block-content {
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .registro-medico-form {
+    max-height: 85vh;
+  }
+
+  .block-title {
+    font-size: 1rem;
+  }
+
+  .tratamientos-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  .form-check {
+    padding: 0.5rem;
+  }
+
+  .jconfirm-content {
+    padding: 1rem !important;
+  }
+}
+
+/* Mobile: full width with padding */
+@media (max-width: 576px) {
+  .jconfirm-box {
+    width: calc(100% - 20px) !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 95vh !important;
+    border-radius: 8px !important;
+    margin: 10px !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .jconfirm-content {
+    border-radius: 0 !important;
+    padding: 1rem !important;
+  }
+
+  .block-content {
+    grid-template-columns: 1fr !important;
+    gap: 0.8rem;
+    padding: 0.8rem;
+  }
+
+  .registro-medico-form {
+    max-height: 90vh;
+  }
+
+  .block-title {
+    font-size: 0.95rem;
+    padding: 0.75rem;
+  }
+
+  .tratamientos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group label {
+    font-size: 0.9rem;
+  }
+
+  .table {
+    font-size: 0.8rem;
+  }
+
+  .preview-item {
+    max-width: 140px;
+  }
+
+  .jconfirm-buttons {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .jconfirm-buttons button {
+    flex: 1;
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .block-title {
+    font-size: 0.9rem;
+    padding: 0.6rem;
+  }
+
+  .block-content {
+    padding: 0.6rem;
+  }
+
+  .form-group label {
+    font-size: 0.85rem;
+  }
+}
