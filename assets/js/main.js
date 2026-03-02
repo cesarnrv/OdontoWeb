@@ -15,7 +15,7 @@
   function toggleScrolled() {
     const selectBody = document.querySelector('body');
     const selectHeader = document.querySelector('#header');
-    if (!selectHeader.classList.contains('scroll-up-sticky') && !selectHeader.classList.contains('sticky-top') && !selectHeader.classList.contains('fixed-top')) return;
+    if (!selectHeader || (!selectHeader.classList.contains('scroll-up-sticky') && !selectHeader.classList.contains('sticky-top') && !selectHeader.classList.contains('fixed-top'))) return;
     window.scrollY > 100 ? selectBody.classList.add('scrolled') : selectBody.classList.remove('scrolled');
   }
 
@@ -80,13 +80,15 @@
       window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
     }
   }
-  scrollTop.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
+  if (scrollTop) {
+    scrollTop.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
     });
-  });
+  }
 
   window.addEventListener('load', toggleScrollTop);
   document.addEventListener('scroll', toggleScrollTop);
@@ -180,7 +182,7 @@
 })();
 
 
-const loader_ = document.getElementById("loader");
+const loader = document.getElementById("loader");
 
 const compressionQuality = 0.7
 
@@ -190,7 +192,7 @@ const compressedImages = {
 }
 
 // Inicializar eventos de fotografía
-function inicializarEventosFoto(path_fotografia = '', modulo='doctor') {
+function inicializarEventosFoto(path_fotografia = '', modulo = 'doctor') {
 
   // ----------------------------------------------------
   // MOSTRAR IMAGEN EXISTENTE (si viene desde backend)
@@ -453,10 +455,10 @@ function cargarTratamientos(tratamientosSeleccionados = []) {
     url: "./backend/getTratamientos.php",
     type: "GET",
     beforeSend: () => {
-      loader.style.display = "flex"
+      if (loader) loader.style.display = "flex"
     },
     success: (data) => {
-      loader.style.display = "none"
+      if (loader) loader.style.display = "none"
       data = JSON.parse(data);
       if (Array.isArray(data)) {
         html = '<div class="form-group">'
@@ -487,8 +489,8 @@ function inicializarInputFileCamera() {
 }
 
 function enviarWhatsap() {
-    var telefono = "+59162935757";  
-    var mensaje = "Hola OdontoMagic, me gustaría agendar una cita.";  
-    var url = "https://wa.me/" + telefono + "?text=" + encodeURIComponent(mensaje);
-    window.open(url, "_blank");
+  var telefono = "+59177560399";
+  var mensaje = "Hola OdontoMagic, me gustaría agendar una cita.";
+  var url = "https://wa.me/" + telefono + "?text=" + encodeURIComponent(mensaje);
+  window.open(url, "_blank");
 }

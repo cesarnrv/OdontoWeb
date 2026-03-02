@@ -131,11 +131,12 @@ $twig = new Twig_Environment($loader);
                   <img src="assets/img/clients/1.png" alt="Universidad de Brasil" class="img-fluid">
                 </div>
                 <div class="certification-item">
-                  <img src="assets/img/clients/2.png" alt="UNIVALLE" class="img-fluid">
-                </div>
-                <div class="certification-item">
                   <img src="assets/img/clients/3.png" alt="UMSA" class="img-fluid">
                 </div> 
+                <div class="certification-item">
+                  <img src="assets/img/clients/2.png" alt="UNIVALLE" class="img-fluid">
+                </div>
+                
               </div>
             </div>
           </div>

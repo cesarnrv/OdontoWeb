@@ -208,11 +208,11 @@ $twig = new Twig_Environment($loader); */
                             <div class="certification-item" data-aos="zoom-in" data-aos-delay="700">
                                 <img src="assets/img/clients/1.png" alt="Universidad de Brasil">
                             </div>
-                            <div class="certification-item" data-aos="zoom-in" data-aos-delay="800">
-                                <img src="assets/img/clients/2.png" alt="UNIVALLE">
-                            </div>
                             <div class="certification-item" data-aos="zoom-in" data-aos-delay="900">
                                 <img src="assets/img/clients/3.png" alt="UMSA">
+                            </div>
+                            <div class="certification-item" data-aos="zoom-in" data-aos-delay="800">
+                                <img src="assets/img/clients/2.png" alt="UNIVALLE">
                             </div>
                         </div>
                     </div>
@@ -244,7 +244,7 @@ $twig = new Twig_Environment($loader); */
                                 <div class="department-icon">
                                     <i class="bi bi-headset-vr"></i>
                                 </div>
-                                <h3>Cirugía oral</h3>
+                                <h3>Cirugía Bucal</h3>
                                 <p>Ofrecemos cirugías dentales avanzadas con tecnología de punta para garantizar resultados óptimos y una experiencia segura para nuestros pacientes.</p>
                                 <!-- <a href="department-details.html" class="btn-learn-more">
                                     <span>Learn More</span>
@@ -441,7 +441,7 @@ $twig = new Twig_Environment($loader); */
                         <div class="col-lg-4 text-end">
                             <a onclick="enviarWhatsap()" class="emergency-btn" style="cursor: pointer;">
                                 <i class="bi bi-telephone-fill"></i>
-                                Escribenos al (+591) 62935757
+                                Escribenos al (+591) 77560399
                             </a>
                         </div>
                     </div>

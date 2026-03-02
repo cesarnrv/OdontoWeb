@@ -64,11 +64,11 @@ $twig = new Twig_Environment($loader);
             </li>
             <li class="nav-item" role="presentation">
               <button class="nav-link" id="services-rehab-tab" data-bs-toggle="tab"
-                data-bs-target="#services-rehab" type="button" role="tab">Rehabilitación Oral</button>
+                data-bs-target="#services-rehab" type="button" role="tab">Rehabilitación Bucal</button>
             </li>
             <li class="nav-item" role="presentation">
               <button class="nav-link" id="services-surgery-tab" data-bs-toggle="tab"
-                data-bs-target="#services-surgery" type="button" role="tab">Cirugía Oral</button>
+                data-bs-target="#services-surgery" type="button" role="tab">Cirugía Bucal</button>
             </li>
             <li class="nav-item" role="presentation">
               <button class="nav-link" id="services-prevention-tab" data-bs-toggle="tab"

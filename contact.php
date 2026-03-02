@@ -69,7 +69,8 @@ $twig = new Twig_Environment($loader);
                 </div>
                 <div class="card-content">
                   <h4>Nuestra Ubicación</h4>
-                  <p>Calle Santa Cruz, No 322, Edificio Multicentro Santa Cruz, Mezanine, Zona El Rosario, La Paz Bolivia.</p>
+                  <p>Calle Santa Cruz, No 322, Edificio Multicentro Santa Cruz, Mezanine, Zona El Rosario, La Paz
+                    Bolivia.</p>
                 </div>
               </div>
 
@@ -79,7 +80,7 @@ $twig = new Twig_Environment($loader);
                 </div>
                 <div class="card-content">
                   <h4>Email</h4>
-                  <p>odontomagic.info@gmail.com</p>
+                  <p>odontomagic.lp@gmail.com</p>
                 </div>
               </div>
 
@@ -89,7 +90,7 @@ $twig = new Twig_Environment($loader);
                 </div>
                 <div class="card-content">
                   <h4>Llámanos</h4>
-                  <p>+591-62935757</p>
+                  <p>+591-77560399</p>
                 </div>
               </div>
 
@@ -120,7 +121,7 @@ $twig = new Twig_Environment($loader);
           <div class="contact-form-panel">
             <div class="map-container">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1912.6366085526017!2d-68.14295536125345!3d-16.496142199999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTbCsDI5JzQ2LjEiUyA2OMKwMDgnMzAuNyJX!5e0!3m2!1ses!2sbo!4v1676961268712!5m2!1ses!2sbo"
+                src="https://maps.google.com/maps?q=ODONTOMAGIC%20(%40-16.4961481%2C-68.1393056)&t=&z=16&ie=UTF8&iwloc=B&output=embed"
                 width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade">
               </iframe>
@@ -128,7 +129,9 @@ $twig = new Twig_Environment($loader);
 
             <div class="form-container">
               <h3>Envíanos un Mensaje</h3>
-              <p>Si tienes alguna consulta o duda, puedes escribirnos al correo <strong>odontomagic.info@gmail.com</strong> o utilizar el formulario.</p>
+              <p>Si tienes alguna consulta o duda, puedes escribirnos al correo
+                <strong>odontomagic.lp@gmail.com</strong> o utilizar el formulario.
+              </p>
 
               <form action="forms/contact.php" method="post" class="php-email-form">
                 <div class="form-floating mb-3">
