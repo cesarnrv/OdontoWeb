@@ -64,12 +64,15 @@ $twig = new Twig_Environment($loader);
               <p>
                 <strong>Clinica dental ODONTOMAGIC</strong><br>
                 Nos encontramos en el corazón de La Paz, brindando atención odontológica de primer nivel.
-                Nuestro objetivo es garantizar resultados duraderos y una experiencia de atención personalizada basada en la confianza y el detalle clínico.
+                Nuestro objetivo es garantizar resultados duraderos y una experiencia de atención personalizada basada
+                en la confianza y el detalle clínico.
               </p>
               <p>
-                Contamos con un equipo de profesionales altamente calificados en diversas especialidades como Rehabilitación Oral, Estética, Odontopediatría, Cirugía y más.
+                Contamos con un equipo de profesionales altamente calificados en diversas especialidades como
+                Rehabilitación Oral, Estética, Odontopediatría, Cirugía y más.
                 <br>
-                <strong>Ubicación:</strong> Calle Santa Cruz, No 322, Edificio Multicentro Santa Cruz, Mezanine, Zona El Rosario, La Paz Bolivia.
+                <strong>Ubicación:</strong> Calle Santa Cruz, No 322, Edificio Multicentro Santa Cruz, Mezanine, Zona El
+                Rosario, La Paz Bolivia.
               </p>
 
               <div class="stats-container" data-aos="fade-up" data-aos-delay="200">
@@ -101,7 +104,7 @@ $twig = new Twig_Environment($loader);
               </div>
             </div>
           </div>
-          
+
           <div class="col-lg-6">
             <div class="image-section" data-aos="fade-left" data-aos-delay="200">
               <div class="main-image">
@@ -132,11 +135,17 @@ $twig = new Twig_Environment($loader);
                 </div>
                 <div class="certification-item">
                   <img src="assets/img/clients/3.png" alt="UMSA" class="img-fluid">
-                </div> 
+                </div>
                 <div class="certification-item">
                   <img src="assets/img/clients/2.png" alt="UNIVALLE" class="img-fluid">
                 </div>
-                
+                <div class="certification-item">
+                  <img src="assets/img/clients/4.png" alt="UAP" class="img-fluid">
+                </div>
+                <div class="certification-item">
+                  <img src="assets/img/clients/5.png" alt="ODONTO" class="img-fluid">
+                </div>
+
               </div>
             </div>
           </div>

@@ -5,7 +5,7 @@ $host = 'localhost';
 $db = 'odontomagic';
 $user = 'postgres';
 $pass = '1n0v4d05';
-$port = '5432';
+$port = '5433';
 
 $response = [
     'success' => false,
@@ -63,7 +63,8 @@ try {
 
     $response['success'] = true;
 
-} catch (Exception $e) {
+}
+catch (Exception $e) {
     $response['message'] = $e->getMessage();
 }
 

@@ -295,14 +295,14 @@ $twig = new Twig_Environment($loader);
                         </div>
                     </div>
                     <div class="swiper-slide">
-                        <img src="assets/img/health/atencion2.jpg" alt="Dr. Jorge Sahonero">
+                        <img src="assets/img/health/atencion3.jpg" alt="Dr. Jorge Sahonero">
                         <div class="slide-caption">
                             <h3>Dr. Jorge Sahonero</h3>
                             <p>Rehabilitación Oral y Estética</p>
                         </div>
                     </div>
                     <div class="swiper-slide">
-                        <img src="assets/img/health/atencion3.jpg" alt="Dra. Angela Laura">
+                        <img src="assets/img/health/atencion2.jpg" alt="Dra. Angela Laura">
                         <div class="slide-caption">
                             <h3>Dra. Angela Laura</h3>
                             <p>Odontología General Integral</p>
@@ -321,7 +321,7 @@ $twig = new Twig_Environment($loader);
                 <i class="bi bi-tags-fill" style="color: #fff;"></i> PROMOCIONES
             </a>
 
-            <a href="empresa.php" class="menu-item">
+            <a href="about.php" class="menu-item">
                 <i class="bi bi-people"></i> Conócenos
             </a>
             <a href="services.php" class="menu-item">
