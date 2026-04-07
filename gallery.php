@@ -8,26 +8,27 @@ $twig = new Twig_Environment($loader);
 
 // DB Connection
 $host = 'localhost';
-$db   = 'odontomagic';
+$db = 'odontomagic';
 $user = 'postgres';
 $pass = '1n0v4d05';
-$port = '5432';
+$port = '5433';
 
 $dsn = "pgsql:host=$host;port=$port;dbname=$db;";
 $options = [
-    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-    PDO::ATTR_EMULATE_PREPARES   => false,
+  PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+  PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+  PDO::ATTR_EMULATE_PREPARES => false,
 ];
 
 try {
-     $pdo = new PDO($dsn, $user, $pass, $options);
-     $stmt = $pdo->query("SELECT * FROM galeria WHERE estado = 1 ORDER BY created_at DESC");
-     $items = $stmt->fetchAll();
-} catch (\PDOException $e) {
-     // Fallback if DB connection fails (show empty or error)
-     $items = [];
-     $error = $e->getMessage();
+  $pdo = new PDO($dsn, $user, $pass, $options);
+  $stmt = $pdo->query("SELECT * FROM galeria WHERE estado = 1 ORDER BY created_at DESC");
+  $items = $stmt->fetchAll();
+}
+catch (\PDOException $e) {
+  // Fallback if DB connection fails (show empty or error)
+  $items = [];
+  $error = $e->getMessage();
 }
 
 ?>
@@ -36,20 +37,21 @@ try {
 <head>
   <title>Galerí­a - OdontoMagic</title>
   <?php
-  echo $twig->render('linkStyle.twig');
-  ?>
+echo $twig->render('linkStyle.twig');
+?>
 </head>
 
 <body class="gallery-page">
 
   <?php
-  $_SESSION['page'] = 'gallery';
-  if (!isset($_SESSION['usuario'])) {
-    echo $twig->render('menuVisita.twig', array('datSesion' => $_SESSION ?? []));
-  } else {
-    echo $twig->render('menuLogin.twig', array('datSesion' => $_SESSION));
-  }
-  ?>
+$_SESSION['page'] = 'gallery';
+if (!isset($_SESSION['usuario'])) {
+  echo $twig->render('menuVisita.twig', array('datSesion' => $_SESSION ?? []));
+}
+else {
+  echo $twig->render('menuLogin.twig', array('datSesion' => $_SESSION));
+}
+?>
   <main class="main">
 
     <!-- Page Title -->
@@ -125,54 +127,61 @@ try {
                     <p>No hay items en la galería por el momento.</p>
                     <?php if (isset($error)): ?>
                         <p class="text-danger small">Error de conexión: <?php echo htmlspecialchars($error); ?></p>
-                    <?php endif; ?>
+                    <?php
+  endif; ?>
                 </div>
-            <?php else: ?>
-                <?php foreach ($items as $item): 
-                    $filterClass = ($item['tipo'] == 'video') ? 'filter-video' : 'filter-image';
-                    $imgUrl = '../odontomagic/uploads/' . $item['url']; 
-                    $displayUrl = '../odontomagic/uploads/' . $item['url'];
-                    
-                    // Format Date
-                    $date = new DateTime($item['created_at']);
-                    $dateStr = $date->format('d de F a las H:i'); // Simple format, ideally use IntlDateFormatter for Spanish
-                    // Custom HTML Description for Lightbox
-                    $descHtml = "
+            <?php
+else: ?>
+                <?php foreach ($items as $item):
+    $filterClass = ($item['tipo'] == 'video') ? 'filter-video' : 'filter-image';
+    $imgUrl = '../odontomagic/uploads/' . $item['url'];
+    $displayUrl = '../odontomagic/uploads/' . $item['url'];
+
+    // Format Date
+    $date = new DateTime($item['created_at']);
+    $dateStr = $date->format('d de F a las H:i'); // Simple format, ideally use IntlDateFormatter for Spanish
+    // Custom HTML Description for Lightbox
+    $descHtml = "
                         <h4>" . htmlspecialchars($item['titulo']) . "</h4>
                         <!-- <div class='meta'><i class='bi bi-calendar-event'></i> " . $dateStr . "</div> -->
                         <p>" . htmlspecialchars($item['descripcion']) . "</p>
                     ";
-                ?>
+?>
                 <div class="col-lg-4 col-md-6 gallery-item isotope-item <?php echo $filterClass; ?>">
                   <div class="gallery-card">
                     <div class="gallery-img">
-                      <?php if($item['tipo'] == 'video'): ?>
+                      <?php if ($item['tipo'] == 'video'): ?>
                            <video src="<?php echo $displayUrl; ?>" class="img-fluid" controls style="max-height: 300px; width: 100%; object-fit: cover;"></video>
-                      <?php else: ?>
+                      <?php
+    else: ?>
                            <!-- Image Clickable -->
                            <a href="<?php echo $displayUrl; ?>" class="glightbox" data-gallery="gallery-images" data-description="<?php echo htmlspecialchars($descHtml); ?>">
                                <img src="<?php echo $displayUrl; ?>" class="img-fluid" alt="<?php echo htmlspecialchars($item['titulo']); ?>" loading="lazy" style="height: 300px; width: 100%; object-fit: cover;">
                            </a>
-                      <?php endif; ?>
+                      <?php
+    endif; ?>
                       
                       <div class="gallery-overlay">
                         <div class="gallery-info">
                           <h4><?php echo htmlspecialchars($item['titulo']); ?></h4>
                           <p><?php echo htmlspecialchars($item['descripcion']); ?></p>
-                          <?php if($item['tipo'] != 'video'): ?>
+                          <?php if ($item['tipo'] != 'video'): ?>
                               <a href="<?php echo $displayUrl; ?>" class="glightbox gallery-link"
                                  data-gallery="gallery-images"
                                  data-description="<?php echo htmlspecialchars($descHtml); ?>">
                                 <i class="bi bi-plus-circle"></i>
                               </a>
-                          <?php endif; ?>
+                          <?php
+    endif; ?>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div><!-- End Gallery Item -->
-                <?php endforeach; ?>
-            <?php endif; ?>
+                <?php
+  endforeach; ?>
+            <?php
+endif; ?>
 
           </div><!-- End Gallery Container -->
         </div>
@@ -184,12 +193,12 @@ try {
   </main>
 
   <?php
-  echo $twig->render('footer.twig');
-  ?>
+echo $twig->render('footer.twig');
+?>
 
   <?php
-  echo $twig->render('linkScript.twig');
-  ?>
+echo $twig->render('linkScript.twig');
+?>
 
 </body>
 

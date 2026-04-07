@@ -1,0 +1,72 @@
+  <header id="header" class="header d-flex flex-column align-items-center fixed-top">
+    <!-- Nueva franja superior para el logo -->
+    <div class="header-container position-relative d-flex justify-content-center align-items-center mb-2 mt-2" style="padding: 10px 40px; width: auto; max-width: 90%;">
+      <img src="./assets/img/logohead.png" style="max-height: 70px;" alt="Logo Principal">
+    </div>
+
+    <div
+      class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between w-100">
+
+      <a href="index.php" class="logo d-flex align-items-center me-auto me-xl-0">
+        <img src="assets/img/logo.jpg" style="max-width: 5vh; max-height: 5vh;" alt="">
+        
+        <h1 class="sitename">OdontoMagic</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li>
+            <a href="medicos.php"
+              class="{{ datSesion.page == 'medico' ? 'active' }}">
+              Médicos
+            </a>
+          </li>
+
+          <li>
+            <a href="pacientes.php"
+              class="{{ datSesion.page == 'paciente' ? 'active' }}">
+              Pacientes
+            </a>
+          </li>
+
+          <li>
+            <a href="citas.php"
+              class="{{ datSesion.page == 'cita' ? 'active' }}">
+              Citas
+            </a>
+          </li>
+
+          <li>
+            <a href="tratamientos.php"
+              class="{{ datSesion.page == 'tratamiento' ? 'active' }}">
+              Tratamientos
+            </a>
+          </li>
+
+          <li>
+            <a href="promociones.php"
+              class="{{ datSesion.page == 'promocion' ? 'active' }}">
+              Promociones
+            </a>
+          </li>
+
+          <li>
+            <a href="reportes.php"
+              class="{{ datSesion.page == 'reporte' ? 'active' }}">
+              Reportes
+            </a>
+          </li> 
+
+          <li class="dropdown"><a href="#"><i class="fa-solid fa-arrow-right-from-bracket toggle-dropdown" style="font-size:1.5rem; margin-top:-1rem; color:#cf239c;"></i></a>
+            <ul>
+              <li><a href="./backend/logout.php">Cerrar sesion</a></li>
+              <li><a href="#">Cambiar clave</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav> 
+
+    </div>
+  </header>

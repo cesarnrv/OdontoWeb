@@ -8,27 +8,28 @@ $twig = new Twig_Environment($loader);
 
 // DB Connection
 $host = 'localhost';
-$db   = 'odontomagic';
+$db = 'odontomagic';
 $user = 'postgres';
 $pass = '1n0v4d05';
-$port = '5432';
+$port = '5433';
 
 $dsn = "pgsql:host=$host;port=$port;dbname=$db;";
 $options = [
-    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-    PDO::ATTR_EMULATE_PREPARES   => false,
+  PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+  PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+  PDO::ATTR_EMULATE_PREPARES => false,
 ];
 
 try {
-     $pdo = new PDO($dsn, $user, $pass, $options);
-     // Fetch Active Promotions within correct date range
-     $stmt = $pdo->query("SELECT * FROM promocion 
+  $pdo = new PDO($dsn, $user, $pass, $options);
+  // Fetch Active Promotions within correct date range
+  $stmt = $pdo->query("SELECT * FROM promocion 
      WHERE estado = 1 ORDER BY fecha_fin DESC");
-     $items = $stmt->fetchAll();
-} catch (\PDOException $e) {
-     $items = [];
-     $error = $e->getMessage();
+  $items = $stmt->fetchAll();
+}
+catch (\PDOException $e) {
+  $items = [];
+  $error = $e->getMessage();
 }
 
 ?>
@@ -37,8 +38,8 @@ try {
 <head>
   <title>Promociones - OdontoMagic</title>
   <?php
-  echo $twig->render('linkStyle.twig');
-  ?>
+echo $twig->render('linkStyle.twig');
+?>
   <style>
     .promo-card {
         transition: all 0.3s ease;
@@ -121,13 +122,14 @@ try {
 <body class="promotions-page">
 
   <?php
-  $_SESSION['page'] = 'promociones';
-  if (!isset($_SESSION['usuario'])) {
-    echo $twig->render('menuVisita.twig', array('datSesion' => $_SESSION ?? []));
-  } else {
-    echo $twig->render('menuLogin.twig', array('datSesion' => $_SESSION));
-  }
-  ?>
+$_SESSION['page'] = 'promociones';
+if (!isset($_SESSION['usuario'])) {
+  echo $twig->render('menuVisita.twig', array('datSesion' => $_SESSION ?? []));
+}
+else {
+  echo $twig->render('menuLogin.twig', array('datSesion' => $_SESSION));
+}
+?>
   <main class="main">
 
     <!-- Page Title -->
@@ -160,35 +162,39 @@ try {
                         <p class="text-muted">¡Vuelve pronto para ver nuevas ofertas!</p>
                     </div>
                 </div>
-            <?php else: ?>
-                <?php foreach ($items as $item): 
-                    $imgUrl = $item['path_promocion'] ? '../odontomagic/uploads/' . $item['path_promocion'] : 'assets/img/default-promo.jpg';
-                    $hasDiscount = ($item['descuento_porcentaje'] > 0 || $item['descuento_monto'] > 0);
-                    $discountText = "";
-                    if ($item['descuento_porcentaje'] > 0) {
-                        $discountText = "-" . floatval($item['descuento_porcentaje']) . "%";
-                    } elseif ($item['descuento_monto'] > 0) {
-                        $discountText = "-" . floatval($item['descuento_monto']) . " Bs";
-                    }
-                    
-                    $validUntil = new DateTime($item['fecha_fin']);
-                    $today = new DateTime();
-                    $daysLeft = $today->diff($validUntil)->days;
-                ?>
+            <?php
+else: ?>
+                <?php foreach ($items as $item):
+    $imgUrl = $item['path_promocion'] ? '../odontomagic/uploads/' . $item['path_promocion'] : 'assets/img/default-promo.jpg';
+    $hasDiscount = ($item['descuento_porcentaje'] > 0 || $item['descuento_monto'] > 0);
+    $discountText = "";
+    if ($item['descuento_porcentaje'] > 0) {
+      $discountText = "-" . floatval($item['descuento_porcentaje']) . "%";
+    }
+    elseif ($item['descuento_monto'] > 0) {
+      $discountText = "-" . floatval($item['descuento_monto']) . " Bs";
+    }
+
+    $validUntil = new DateTime($item['fecha_fin']);
+    $today = new DateTime();
+    $daysLeft = $today->diff($validUntil)->days;
+?>
                 <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
                   <div class="promo-card">
                     <div class="promo-img-wrapper">
                         <img src="<?php echo $imgUrl; ?>" class="promo-img" alt="<?php echo htmlspecialchars($item['nombre_promocion']); ?>">
-                        <?php if($discountText): ?>
+                        <?php if ($discountText): ?>
                             <div class="discount-badge"><?php echo $discountText; ?> OFF</div>
-                        <?php endif; ?>
+                        <?php
+    endif; ?>
                     </div>
                     <div class="promo-body">
                         <div class="promo-date">
                             <i class="bi bi-clock"></i> Vence el <?php echo $validUntil->format('d/m/Y'); ?> 
-                            <?php if($daysLeft <= 5): ?>
+                            <?php if ($daysLeft <= 5): ?>
                                 <span class="text-danger fw-bold">(¡Últimos días!)</span>
-                            <?php endif; ?>
+                            <?php
+    endif; ?>
                         </div>
                         <h3 class="promo-title"><?php echo htmlspecialchars($item['nombre_promocion']); ?></h3>
                         <p class="promo-desc"><?php echo htmlspecialchars($item['descripcion']); ?></p>
@@ -201,8 +207,10 @@ try {
                     </div>
                   </div>
                 </div>
-                <?php endforeach; ?>
-            <?php endif; ?>
+                <?php
+  endforeach; ?>
+            <?php
+endif; ?>
         </div>
 
       </div>
@@ -211,12 +219,12 @@ try {
   </main>
 
   <?php
-  echo $twig->render('footer.twig');
-  ?>
+echo $twig->render('footer.twig');
+?>
 
   <?php
-  echo $twig->render('linkScript.twig');
-  ?>
+echo $twig->render('linkScript.twig');
+?>
 
 </body>
 </html>

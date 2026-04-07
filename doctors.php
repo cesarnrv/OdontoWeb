@@ -57,88 +57,7 @@ $twig = new Twig_Environment($loader);
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="row gy-4 justify-content-center align-items-center">
-
-          <div class="col-xl-3 col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="doctor-card">
-              <div class="doctor-image">
-                <img src="assets/img/health/1.jpg" alt="Yaquelin Brigida Geronimo Chambi" class="img-fluid">
-
-                <div class="doctor-overlay">
-                  <div class="doctor-social">
-                    <a href="#" onclick="verEspecialidad(1)" class="social-link"><i
-                        class="bi bi-activity"></i>&nbsp;&nbsp;&nbsp;Ver especialidades</a>
-                  </div>
-                </div>
-              </div>
-              <div class="doctor-content">
-                <h4 class="doctor-name">Dra. Yaquelin B. Geronimo Chambi</h4>
-                <span class="doctor-specialty">Cirujano Dentista - Odontopediatría</span>
-                <p class="doctor-bio">Especializada en Odontopediatría. La escucha activa y la paciencia son mis
-                  herramientas, buscando resultados de excelencia con un trato humano y personalizado.</p>
-                <div class="doctor-experience">
-                  <span class="experience-badge">7+ Años de Experiencia</span>
-                </div>
-                <a href="#" onclick="verEspecialidad(1)" class="btn-appointment2">Ver Especialidades</a><br>
-                <a href="#" onclick="enviarWhatsap()" class="btn-appointment">Reservar Cita</a>
-              </div>
-            </div>
-          </div><!-- End Doctor Card -->
-
-          <div class="col-xl-3 col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="doctor-card">
-              <div class="doctor-image">
-                <img src="assets/img/health/3.jpg" alt="Jorge Andres Sahonero Daza" class="img-fluid">
-
-                <div class="doctor-overlay">
-                  <div class="doctor-social">
-                    <a href="#" onclick="verEspecialidad(3)" class="social-link"><i
-                        class="bi bi-activity"></i>&nbsp;&nbsp;&nbsp;Ver especialidades</a>
-                  </div>
-                </div>
-              </div>
-              <div class="doctor-content">
-                <h4 class="doctor-name">Dr. Jorge Andres Sahonero Daza</h4>
-                <span class="doctor-specialty">Cirujano Dentista - Rehabilitación Oral y Estética</span>
-                <p class="doctor-bio">Odontólogo rehabilitador especializado en restauración integral y planificación de
-                  tratamientos multidisciplinarios con resultados duraderos.</p>
-                <div class="doctor-experience">
-                  <span class="experience-badge">7+ Años de Experiencia</span>
-                </div>
-                <a href="#" onclick="verEspecialidad(3)" class="btn-appointment2">Ver Especialidades</a><br>
-                <a href="#" onclick="enviarWhatsap()" class="btn-appointment">Reservar Cita</a>
-              </div>
-            </div>
-          </div><!-- End Doctor Card -->
-
-          <div class="col-xl-3 col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="doctor-card">
-              <div class="doctor-image">
-                <img src="assets/img/health/4.jpg" alt="Angela Ivana Laura Aranda" class="img-fluid">
-
-                <div class="doctor-overlay">
-                  <div class="doctor-social">
-                    <a href="#" onclick="verEspecialidad(4)" class="social-link"><i
-                        class="bi bi-activity"></i>&nbsp;&nbsp;&nbsp;Ver especialidades</a>
-                  </div>
-                </div>
-              </div>
-              <div class="doctor-content">
-                <h4 class="doctor-name">Dra. Angela Ivana Laura Aranda</h4>
-                <span class="doctor-specialty">Cirujano Dentista - Odontología General Integral</span>
-                <p class="doctor-bio">Comprometida con la salud integral, combino precisión técnica y alta calidad con
-                  un trato profundamente humano, creando un ambiente cálido y seguro.</p>
-                <div class="doctor-experience">
-                  <span class="experience-badge">3+ Años de Experiencia</span>
-                </div>
-                <a href="#" onclick="verEspecialidad(4)" class="btn-appointment2">Ver Especialidades</a><br>
-                <a href="#" onclick="enviarWhatsap()" class="btn-appointment">Reservar Cita</a>
-              </div>
-            </div>
-          </div><!-- End Doctor Card -->
-
-
-
+        <div class="row gy-4 justify-content-center align-items-center" id="doctors-container">
 
         </div>
 
@@ -209,6 +128,50 @@ $twig = new Twig_Environment($loader);
 </div>
 
 <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    fetch('./backend/getAllDoctors.php')
+      .then(response => response.json())
+      .then(data => {
+        if(data.success && data.doctors) {
+          const container = document.getElementById('doctors-container');
+          container.innerHTML = '';
+          data.doctors.forEach((doc, index) => {
+            const delay = 100 * ((index % 4) + 1);
+            const fullName = `${doc.nombre} ${doc.paterno} ${doc.materno || ''}`.trim();
+            const basePath = 'https://bonzai.innova.empresa.bo/odontomagic/uploads/';
+            const imgPath = doc.path_fotografia ? basePath + doc.path_fotografia : `assets/img/health/${doc.id_medico}.jpg`;
+            const docFormacion = doc.formacion || doc.especialidad || 'Especialista en Odontología';
+            const docExp = doc.anios_experiencia ? `${doc.anios_experiencia} Años de Experiencia` : 'Especialista Calificado';
+
+            const card = `
+            <div class="col-xl-3 col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="${delay}">
+              <div class="doctor-card">
+                <div class="doctor-image">
+                  <img src="${imgPath}" alt="${fullName}" class="img-fluid" style="width:100%; height:300px; object-fit:cover;" onerror="this.onerror=null; this.src='assets/img/health/${doc.id_medico}.jpg';">
+                  <div class="doctor-overlay">
+                    <div class="doctor-social">
+                      <a href="#" onclick="verEspecialidad(${doc.id_medico})" class="social-link"><i class="bi bi-activity"></i>&nbsp;&nbsp;&nbsp;Ver especialidades</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="doctor-content">
+                  <h4 class="doctor-name">Dr(a). ${fullName}</h4>
+                  <span class="doctor-specialty">${docFormacion}</span>
+                  <div class="doctor-experience mt-2 mb-2">
+                    <span class="experience-badge">${docExp}</span>
+                  </div>
+                  <a href="#" onclick="verEspecialidad(${doc.id_medico})" class="btn-appointment2">Ver Especialidades</a><br>
+                  <a href="#" onclick="enviarWhatsap()" class="btn-appointment">Reservar Cita</a>
+                </div>
+              </div>
+            </div>`;
+            container.innerHTML += card;
+          });
+        }
+      })
+      .catch(error => console.error('Error fetching doctors:', error));
+  });
+
   function verEspecialidad(id) {
     const modalEl = document.getElementById('doctorModal');
     const modal = new bootstrap.Modal(modalEl);
@@ -218,7 +181,7 @@ $twig = new Twig_Environment($loader);
     document.getElementById('modalDoctorSpecialty').textContent = '';
     document.getElementById('modalTreatments').innerHTML = '<div class="text-center py-3"><div class="spinner-border text-primary" role="status"></div></div>';
     document.getElementById('modalSchedule').innerHTML = '';
-    document.getElementById('modalDoctorImage').src = 'assets/img/health/' + id + '.jpg';
+    document.getElementById('modalDoctorImage').src = '';
 
     // Show modal immediately
     modal.show();
@@ -241,7 +204,13 @@ $twig = new Twig_Environment($loader);
           };
           document.getElementById('modalDoctorSpecialty').textContent = doc.especialidad || "Odontología";
 
-          document.getElementById('modalDoctorImage').src = `assets/img/health/${doc.id_medico}.jpg`;
+          const basePath = 'https://bonzai.innova.empresa.bo/odontomagic/uploads/';
+          const finalImgPath = doc.path_fotografia ? basePath + doc.path_fotografia : `assets/img/health/${doc.id_medico}.jpg`;
+          document.getElementById('modalDoctorImage').src = finalImgPath;
+          document.getElementById('modalDoctorImage').onerror = function() {
+              this.onerror = null;
+              this.src = `assets/img/health/${doc.id_medico}.jpg`;
+          };
 
           // Treatments
           let treatmentsHtml = '';

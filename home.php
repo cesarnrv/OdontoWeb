@@ -6,27 +6,25 @@ $twig = new Twig_Environment($loader);
 
 // DB Connection for Promotions
 $host = 'localhost';
-$db   = 'odontomagic';
+$db = 'odontomagic';
 $user = 'postgres';
 $pass = '1n0v4d05';
-$port = '5432';
+$port = '5433';
 $items = [];
 
 try {
-     $dsn = "pgsql:host=$host;port=$port;dbname=$db;";
-     $pdo = new PDO($dsn, $user, $pass, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-     $stmt = $pdo->query("SELECT * FROM promocion WHERE estado = 1 AND CURRENT_DATE BETWEEN fecha_inicio AND fecha_fin ORDER BY fecha_inicio DESC LIMIT 5");
-     $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (\Exception $e) {
-     // Silent fail
+    $dsn = "pgsql:host=$host;port=$port;dbname=$db;";
+    $pdo = new PDO($dsn, $user, $pass, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $stmt = $pdo->query("SELECT * FROM promocion WHERE estado = 1 AND CURRENT_DATE BETWEEN fecha_inicio AND fecha_fin ORDER BY fecha_inicio DESC LIMIT 5");
+    $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+catch (\Exception $e) {
+// Silent fail
 }
 ?>
 <!-- <?php
-        /* session_start();
-require_once './assets/vendor/autoload.php';
-$loader = new Twig_Loader_Filesystem('./views');
-$twig = new Twig_Environment($loader); */
-        ?> -->
+/* session_start(); require_once './assets/vendor/autoload.php'; $loader = new Twig_Loader_Filesystem('./views'); $twig = new Twig_Environment($loader); */
+?> -->
 <!DOCTYPE html>
 <html lang="es">
 
@@ -37,20 +35,21 @@ $twig = new Twig_Environment($loader); */
     <meta name="description" content="">
     <meta name="keywords" content="">
     <?php
-    echo $twig->render('linkStyle.twig');
-    ?>
+echo $twig->render('linkStyle.twig');
+?>
 </head>
 
 <body class="index-page">
 
     <?php
-    $_SESSION['page'] = 'home';
-    if (isset($_SESSION['usuario']) and $_SESSION['usuario'] != '') {
-        echo $twig->render('menuLogin.twig', array('datSesion' => $_SESSION));
-    } else {
-        echo $twig->render('menuVisita.twig', array('datSesion' => $_SESSION));
-    }
-    ?>
+$_SESSION['page'] = 'home';
+if (isset($_SESSION['usuario']) and $_SESSION['usuario'] != '') {
+    echo $twig->render('menuLogin.twig', array('datSesion' => $_SESSION));
+}
+else {
+    echo $twig->render('menuVisita.twig', array('datSesion' => $_SESSION));
+}
+?>
 
 
     <main class="main">
@@ -454,12 +453,12 @@ $twig = new Twig_Environment($loader); */
     </main>
 
     <?php
-    echo $twig->render('footer.twig');
-    ?>
+echo $twig->render('footer.twig');
+?>
 
     <?php
-    echo $twig->render('linkScript.twig');
-    ?>
+echo $twig->render('linkScript.twig');
+?>
 
     <!-- Promo Modal -->
     <?php if (!empty($items)): ?>
@@ -472,10 +471,10 @@ $twig = new Twig_Environment($loader); */
           <div class="modal-body p-0">
              <div id="promoCarousel" class="carousel slide" data-bs-ride="carousel">
                 <div class="carousel-inner">
-                    <?php foreach ($items as $index => $item): 
-                         $isActive = ($index === 0) ? 'active' : '';
-                         $imgUrl = $item['path_promocion'] ? '../odontomagic/uploads/' . $item['path_promocion'] : 'assets/img/hero-bg.jpg';
-                    ?>
+                    <?php foreach ($items as $index => $item):
+        $isActive = ($index === 0) ? 'active' : '';
+        $imgUrl = $item['path_promocion'] ? '../odontomagic/uploads/' . $item['path_promocion'] : 'assets/img/hero-bg.jpg';
+?>
                     <div class="carousel-item <?php echo $isActive; ?>">
                         <!-- Image Container: Full width, auto height -->
                         <div class="w-100 position-relative">
@@ -490,7 +489,8 @@ $twig = new Twig_Environment($loader); */
 
                         </div>
                     </div>
-                    <?php endforeach; ?>
+                    <?php
+    endforeach; ?>
                 </div>
                 <?php if (count($items) > 1): ?>
                 <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev" style="width: 50px;">
@@ -501,7 +501,8 @@ $twig = new Twig_Environment($loader); */
                     <span class="carousel-control-next-icon bg-dark rounded-circle p-3 bg-opacity-25" aria-hidden="true"></span>
                     <span class="visually-hidden">Siguiente</span>
                 </button>
-                <?php endif; ?>
+                <?php
+    endif; ?>
              </div>
           </div>
         </div>
@@ -514,7 +515,8 @@ $twig = new Twig_Environment($loader); */
             myModal.show();
         });
     </script>
-    <?php endif; ?>
+    <?php
+endif; ?>
 
 
 </body>

@@ -1,0 +1,82 @@
+  <header id="header" class="header d-flex flex-column align-items-center fixed-top">
+    <!-- Nueva franja superior para el logo -->
+    <div class="header-container position-relative d-flex justify-content-center align-items-center mb-2 mt-2" style="padding: 10px 40px; width: auto; max-width: 90%;">
+      <img src="./assets/img/logohead.png" style="max-height: 70px;" alt="Logo Principal">
+    </div>
+
+    <div
+      class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between w-100">
+
+      <a href="index.php" class="logo d-flex align-items-center me-auto me-xl-0">
+        <img src="./assets/img/logo.png" style="max-width: 5vh; max-height: 5vh;" alt="">
+        
+        <h1 class="sitename">OdontoMagic</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li>
+            <a href="index.php"
+              class="{{ datSesion.page == 'home' ? 'active' }}">
+              Inicio
+            </a>
+          </li>
+
+          <li>
+            <a href="about.php"
+              class="{{ datSesion.page == 'about' ? 'active' }}">
+              Nosotros
+            </a>
+          </li>
+
+          <li>
+            <a href="services.php"
+              class="{{ datSesion.page == 'services' ? 'active' }}">
+              Servicios
+            </a>
+          </li>
+
+          <li>
+            <a href="doctors.php"
+              class="{{ datSesion.page == 'doctors' ? 'active' }}">
+              Doctores
+            </a>
+          </li>
+
+          <li>
+            <a href="promotions.php"
+              class="{{ datSesion.page == 'promociones' ? 'active' }}">
+              Promociones
+            </a>
+          </li>
+
+          <li>
+            <a href="gallery.php"
+              class="{{ datSesion.page == 'gallery' ? 'active' }}">
+              Galeria
+            </a>
+          </li>
+
+          <li>
+            <a href="contact.php"
+              class="{{ datSesion.page == 'contact' ? 'active' }}">
+              Contáctanos
+            </a>
+          </li>
+          <li>
+            <a href="https://bonzai.innova.empresa.bo/odontomagic"
+              class="{{ datSesion.page == 'login' ? 'active' }}" >
+              <i class="fa-solid fa-arrow-right-to-bracket" style="font-size:1.5rem; margin-top:-1rem;"></i>
+            </a>
+          </li>
+        </ul>
+
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+
+      <a onclick="enviarWhatsap()"  class="btn-getstarted" href="appointment.php">Agendate</a>
+
+    </div>
+    
+  </header>
