@@ -108,14 +108,20 @@ $twig = new Twig_Environment($loader);
           <div class="col-lg-6">
             <div class="image-section" data-aos="fade-left" data-aos-delay="200">
               <div class="main-image">
-                <img src="assets/img/health/nosotros.jpg" alt="Odontomagic" class="img-fluid">
+                <a href="assets/img/health/nosotros.jpg" class="glightbox" data-gallery="about-gallery">
+                  <img src="assets/img/health/nosotros.jpg" alt="Odontomagic" class="img-fluid">
+                </a>
               </div>
               <div class="image-grid">
                 <div class="grid-item">
-                  <img src="assets/img/health/nosotros3.jpg" alt="Medical facility" class="img-fluid">
+                  <a href="assets/img/health/nosotros3.jpg" class="glightbox" data-gallery="about-gallery">
+                    <img src="assets/img/health/nosotros3.jpg" alt="Medical facility" class="img-fluid">
+                  </a>
                 </div>
                 <div class="grid-item">
-                  <img src="assets/img/health/nosotros2.jpg" alt="OdontoMagic" class="img-fluid">
+                  <a href="assets/img/health/nosotros2.jpg" class="glightbox" data-gallery="about-gallery">
+                    <img src="assets/img/health/nosotros2.jpg" alt="OdontoMagic" class="img-fluid">
+                  </a>
                 </div>
               </div>
             </div>

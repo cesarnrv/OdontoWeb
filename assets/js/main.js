@@ -489,7 +489,7 @@ function inicializarInputFileCamera() {
 }
 
 function enviarWhatsap() {
-  var telefono = "+59177560399";
+  var telefono = "59162935757";
   var mensaje = "Hola OdontoMagic, me gustaría agendar una cita.";
   var url = "https://wa.me/" + telefono + "?text=" + encodeURIComponent(mensaje);
   window.open(url, "_blank");

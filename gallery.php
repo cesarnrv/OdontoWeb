@@ -161,16 +161,14 @@ else: ?>
                       <?php
     endif; ?>
                       
-                      <div class="gallery-overlay">
+                      <div class="gallery-overlay" <?php if ($item['tipo'] != 'video') echo 'onclick="this.closest(\'.gallery-img\').querySelector(\'.glightbox\').click();" style="cursor: pointer;"'; ?>>
                         <div class="gallery-info">
                           <h4><?php echo htmlspecialchars($item['titulo']); ?></h4>
                           <p><?php echo htmlspecialchars($item['descripcion']); ?></p>
                           <?php if ($item['tipo'] != 'video'): ?>
-                              <a href="<?php echo $displayUrl; ?>" class="glightbox gallery-link"
-                                 data-gallery="gallery-images"
-                                 data-description="<?php echo htmlspecialchars($descHtml); ?>">
+                              <div class="gallery-link">
                                 <i class="bi bi-plus-circle"></i>
-                              </a>
+                              </div>
                           <?php
     endif; ?>
                         </div>

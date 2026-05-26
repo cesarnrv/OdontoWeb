@@ -129,11 +129,9 @@ $twig = new Twig_Environment($loader);
 
             <div class="form-container">
               <h3>Envíanos un Mensaje</h3>
-              <p>Si tienes alguna consulta o duda, puedes escribirnos al correo
-                <strong>odontomagic.lp@gmail.com</strong> o utilizar el formulario.
-              </p>
+              <p>Escríbenos directamente por <strong>WhatsApp</strong> y te responderemos a la brevedad.</p>
 
-              <form action="forms/contact.php" method="post" class="php-email-form">
+              <form id="whatsappForm" class="php-email-form" onsubmit="sendWhatsApp(event)">
                 <div class="form-floating mb-3">
                   <input type="text" class="form-control" id="nameInput" name="name" placeholder="Full Name"
                     required="">
@@ -141,33 +139,27 @@ $twig = new Twig_Environment($loader);
                 </div>
 
                 <div class="form-floating mb-3">
-                  <input type="email" class="form-control" id="emailInput" name="email" placeholder="Email Address"
-                    required="">
-                  <label for="emailInput">Email</label>
-                </div>
-
-                <div class="form-floating mb-3">
-                  <input type="text" class="form-control" id="subjectInput" name="subject" placeholder="Subject"
-                    required="">
-                  <label for="subjectInput">Asunto</label>
-                </div>
-
-                <div class="form-floating mb-3">
-                  <textarea class="form-control" id="messageInput" name="message" rows="5" placeholder="Your Message"
+                  <textarea class="form-control" id="messageInput" name="message" rows="5" placeholder="Tu mensaje"
                     style="height: 150px" required=""></textarea>
                   <label for="messageInput">Mensaje</label>
                 </div>
 
-                <div class="my-3">
-                  <div class="loading">Cargando</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Tu mensaje ha sido enviado. Gracias!</div>
-                </div>
-
                 <div class="d-grid">
-                  <button type="submit" class="btn-submit">Enviar <i class="bi bi-send-fill ms-2"></i></button>
+                  <button type="submit" class="btn-submit">Enviar por WhatsApp <i class="bi bi-whatsapp ms-2"></i></button>
                 </div>
               </form>
+
+              <script>
+                function sendWhatsApp(e) {
+                  e.preventDefault();
+                  var name    = document.getElementById('nameInput').value.trim();
+                  var message = document.getElementById('messageInput').value.trim();
+                  if (!name || !message) return;
+                  var text = 'Hola, mi nombre es ' + name + '. ' + message;
+                  var url  = 'https://api.whatsapp.com/send/?phone=59162935757&text=' + encodeURIComponent(text);
+                  window.open(url, '_blank');
+                }
+              </script>
             </div>
           </div>
         </div>

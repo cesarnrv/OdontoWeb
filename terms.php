@@ -89,6 +89,7 @@ $twig = new Twig_Environment($loader);
             <li>La Paz, Bolivia</li>
             <li>Email: odontomagic.lp@gmail.com</li>
             <li>Teléfono: +591 77560399</li>
+            <li>Teléfono: +591 62935757</li>
         </ul>
 
     </main>
